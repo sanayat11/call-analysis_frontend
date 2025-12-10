@@ -1,0 +1,76 @@
+.h1 {
+  font-size: 48px;
+  line-height: 52px;
+}
+.h2 {
+  font-size: 40px;
+  line-height: 44px;
+}
+.h3 {
+  font-size: 32px;
+  line-height: 36px;
+}
+.h4 {
+  font-size: 28px;
+  line-height: 32px;
+}
+.h5 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.h6 {
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.large {
+  font-size: 24px;
+  line-height: 28px;
+}
+.body {
+  font-size: 14xpx;
+  line-height: 24px;
+}
+.medium {
+  font-size: 16px;
+  line-height: 20px;
+}
+.small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.weight-regular {
+  font-weight: 400;
+}
+.weight-medium {
+  font-weight: 500;
+}
+.weight-bold {
+  font-weight: 600;
+}
+.weight-semiBold {
+  font-weight: 800;
+}
+
+.color-black {
+  color: var(--text-black);
+}
+.color-white {
+  color: var(--text-white);
+}
+.color-primary {
+  color: var(--primary);
+}
+.color-secondary {
+  color: var(--secondary);
+}
+.color-gray {
+  color: var(--text-gray);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

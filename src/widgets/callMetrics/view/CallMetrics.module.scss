@@ -1,0 +1,158 @@
+.wrapper {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+  margin-top: 100px;
+}
+
+/* ------------------- TOP BAR ------------------- */
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.total {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* ---------- SEARCH ---------- */
+
+.search {
+  display: flex;
+  align-items: center;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 12px;
+  width: 380px;
+  gap: 10px;
+}
+
+.searchIcon {
+  color: var(--text-muted);
+}
+
+.searchInput {
+  background: transparent;
+  outline: none;
+  border: none;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 14px;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+/* ------------------- METRICS ROW ------------------- */
+
+.metricsRow {
+  display: flex;
+  align-items: center;
+  background: var(--surface-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  overflow:hidden;
+}
+
+.metricsLabel {
+  width: 260px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.metricsValues {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.metricBox {
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.metricValue {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  justify-content: flex-end;
+  &[data-score] {
+    $score: attr(data-score number);
+  }
+
+  /* Красный */
+  &[data-score="0"],
+  &[data-score^="1"],
+  &[data-score^="2"],
+  &[data-score^="3"] {
+    background: #ffdfdf;
+    color: #d94a4a;
+  }
+
+  /* Желтый */
+  &[data-score^="4"],
+  &[data-score^="5"],
+  &[data-score^="6"] {
+    background: #fff6d9;
+    color: #d6a01f;
+  }
+
+  /* Зеленый */
+  &[data-score^="7"],
+  &[data-score^="8"],
+  &[data-score^="9"] {
+    background: #d8f7e8;
+    color: #1c8d58;
+  }
+}
+
+/* ------------------- TABLE HEADER ------------------- */
+
+.tableHeader {
+  display: flex;
+  gap: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 8px 4px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.th {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.thControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+
+  svg {
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+      color: var(--accent-primary);
+    }
+  }
+}

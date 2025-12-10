@@ -1,0 +1,42 @@
+.switcher {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.35s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(160, 195, 255, 0.4);
+  }
+}
+
+.iconWrapper {
+  color: #cddc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: color 0.25s ease;
+
+  svg {
+    color: white;
+  }
+}
+
+[data-theme='light'] .iconWrapper svg {
+  color: #ffb300;
+}

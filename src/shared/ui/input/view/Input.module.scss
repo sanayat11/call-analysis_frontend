@@ -1,0 +1,180 @@
+/* ==== НЕОНОВЫЙ КИБЕРПАНК INPUT V2 ==== */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.label {
+  font-size: 22px;
+  font-weight: 600;
+  color: #00eaff;
+  letter-spacing: 0.5px;
+
+  text-shadow:
+    0 0 8px rgba(0, 255, 255, 0.85),
+    0 0 16px rgba(0, 255, 255, 0.6);
+}
+
+.fieldInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ——— НЕОНОВЫЙ INPUT ——— */
+.inputBase {
+  width: 100%;
+  height: 52px;
+
+  padding: 12px 50px;
+  font-size: 16px;
+  color: #e9faff;
+
+  border-radius: 14px;
+  border: 2px solid transparent;
+
+  background: rgba(10, 14, 22, 0.7);
+  backdrop-filter: blur(12px);
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.3s ease,
+    transform 0.2s ease;
+
+  /* ——— НЕОНОВЫЙ ГРАДИЕНТ BORDER ——— */
+  background-image:
+    linear-gradient(#0f111a, #0f111a),
+    linear-gradient(135deg, #00eaff 0%, #8b00ff 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  &::placeholder {
+    color: #6ad9ff;
+    opacity: 0.45;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: scale(1.01);
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.35);
+  }
+
+  &:focus {
+    outline: none;
+    background-color: rgba(10, 14, 22, 0.9);
+
+    box-shadow:
+      0 0 25px rgba(0, 255, 255, 0.6),
+      0 0 35px rgba(139, 0, 255, 0.4);
+
+    animation: neonPulse 1.8s infinite ease-in-out;
+  }
+}
+
+/* ——— ПУЛЬС НЕОНА ——— */
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(139, 0, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+  }
+}
+
+/* ——— БЕГАЮЩАЯ НЕОНОВАЯ ЛИНИЯ ПО БОРДЕРУ ——— */
+.fieldInner::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    #00eaff,
+    #8b00ff,
+    transparent
+  );
+
+  background-size: 300%;
+  animation: borderRun 4s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes borderRun {
+  0% {
+    background-position: 0%;
+  }
+  100% {
+    background-position: 300%;
+  }
+}
+
+.fieldInner:focus-within::before {
+  opacity: 1;
+}
+
+/* ——— ИКОНКА — ИДЕАЛЬНО ВСТРОЕННАЯ ——— */
+.iconWrapper {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.withIcon {
+  padding-left: 44px !important;
+}
+
+/* ——— ВКЛ/ВЫКЛ ПАРОЛЯ ——— */
+.eyeToggle {
+  position: absolute;
+  right: 12px;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  svg {
+    width: 26px;
+    height: 26px;
+    color: #8b00ff;
+    filter: drop-shadow(0 0 6px rgba(139, 0, 255, 0.7));
+  }
+
+  &:hover {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}

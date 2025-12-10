@@ -1,0 +1,61 @@
+.checkboxContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    display: none;
+  }
+
+  .customCheckbox {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #8d8d8d;
+    border-radius: 8px;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .customCheckbox::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 7px;
+    border: solid #fff;
+    border-width: 0 0 3px 3px;
+    transform: rotate(-45deg) scale(0);
+    transition: transform 0.2s ease;
+    top: 5px;
+    left: 5px;
+    box-sizing: border-box;
+  }
+
+  input[type='checkbox']:checked + .customCheckbox {
+    background-color: #1f3b4d;
+    border-color: #1f3b4d;
+  }
+
+  input[type='checkbox']:checked + .customCheckbox::before {
+    transform: rotate(-45deg) scale(1);
+  }
+
+  input[type='checkbox']:hover:not(:disabled) + .customCheckbox {
+    background-color: #1f3b4d80;
+    border-color: #1f3b4dc9;
+  }
+
+  input[type='checkbox']:disabled + .customCheckbox {
+    background-color: #f3f3f3;
+    border-color: #e7e9ec;
+    cursor: not-allowed;
+  }
+
+  input[type='checkbox']:disabled + .customCheckbox::before {
+    border-color: #bcbcbc;
+  }
+}

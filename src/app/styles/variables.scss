@@ -1,0 +1,29 @@
+:root[data-theme='light'] {
+  --primary: #3366ff;
+  --secondary: #5c87ff;
+  --light-blue: #7fa6ff;
+
+  --bg: #f7f9fc; /* общий фон */
+  --bg-subtle: #ffffff; /* панели, карточки */
+  --surface: #ffffff; /* инпуты, компоненты */
+
+  --text-white: #ffffff;
+  --text-gray: #5b6477;
+  --text-black: #1c1f28;
+
+  --text-success: #16b86f;
+  --text-error: #e63946;
+  --text-warning: #ffb547;
+  --text-primary: #2f57d9;
+
+  --gray-three: #e6e8ef;
+  --gray-four: #d4d8e3;
+  --border: #d6d9e2;
+
+  --hover-blue: #264bcc;
+  --soft-blue: rgba(51, 102, 255, 0.12);
+
+  --accent-mint: #00cfe6;
+
+  --font-main: 'Inter', sans-serif;
+}
